@@ -28,7 +28,7 @@ docker exec redmine passenger-config restart-app /usr/src/redmine
 ```
 ```
 docker-compose exec redmine bash
-ssh-keygen -t rsa -C sippu242@gmail.com
+ssh-keygen -t rsa -C
 cat /root/.ssh/id_rsa.pub
 -> githubに公開鍵を登録
 cp /root/.ssh/id_rsa /home/redmine/.ssh/id_rsa
@@ -59,11 +59,11 @@ git fetch origin 'refs/heads/*:refs/heads/*'
 ### github-webhook
 
 プロジェクトID確認方法
-```http://pbl.ict.ehime-u.ac.jp:8000/projects.xml?limit=100```
+```http://your.redmine.com/projects.xml?limit=100```
 にアクセスする！
 githubでsettings -> webhooks -> new webhook
 でPayload URLに以下を設定
-```http://your.domain.com/github_hook?project_id=your_project_id```
+```http://your.redmine.com/github_hook?project_id=your_project_id```
 
 ## REF
 [最新の Redmine 4 を Docker 公式イメージで運用する](https://qiita.com/bezeklik/items/b9d75ee74e0ae4c6d42c)
