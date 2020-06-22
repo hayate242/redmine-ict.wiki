@@ -1,4 +1,31 @@
+## プラグイン更新
+```
+docker exec redmine bundle install --jobs=4 --without development test && \
+docker exec redmine bundle exec rake redmine:plugins:migrate RAILS_ENV=production && \
+docker exec redmine passenger-config restart-app /usr/src/redmine
+```
+
+## プラグイン追加（例:Redmine persist wiki format plugin）
+```
+git clone --depth 1 \
+ https://github.com/pinzolo/redmine_persist_wfmt \
+ ./plugins/redmine_persist_wfmt && \
+docker exec redmine bundle install --jobs=4 --without development test && \
+docker exec redmine bundle exec rake redmine:plugins:migrate RAILS_ENV=production && \
+docker exec redmine bundle exec rake pwfmt:persist_all FORMAT=textile RAILS_ENV=production && \
+docker exec redmine passenger-config restart-app /usr/src/redmine
+```
+
 ## github webhookの設定方法
+```
+git clone --depth 1 \
+ https://github.com/koppen/redmine_github_hook.git \
+ ./plugins/redmine_github_hook && \
+docker exec redmine bundle install --jobs=4 --without development test && \
+docker exec redmine bundle exec rake redmine:plugins:migrate RAILS_ENV=production && \
+docker exec redmine bundle exec rake pwfmt:persist_all FORMAT=textile RAILS_ENV=production && \
+docker exec redmine passenger-config restart-app /usr/src/redmine
+```
 ```
 docker-compose exec redmine bash
 ssh-keygen -t rsa -C sippu242@gmail.com
@@ -24,4 +51,6 @@ git fetch origin 'refs/heads/*:refs/heads/*'
 プロジェクトID確認方法
 ```http://pbl.ict.ehime-u.ac.jp:8000/projects.xml?limit=100```
 にアクセスする！
-
+githubでsettings -> webhooks -> new webhook
+でPayload URLに以下を設定
+```http://your.domain.com/github_hook?project_id=your_project_id```
