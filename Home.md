@@ -64,3 +64,6 @@ git fetch origin 'refs/heads/*:refs/heads/*'
 githubでsettings -> webhooks -> new webhook
 でPayload URLに以下を設定
 ```http://your.domain.com/github_hook?project_id=your_project_id```
+
+## REF
+[最新の Redmine 4 を Docker 公式イメージで運用する](https://qiita.com/bezeklik/items/b9d75ee74e0ae4c6d42c)
