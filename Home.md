@@ -50,10 +50,10 @@ chown redmine:redmine repositories/
 
 ----- repositoryをbareでclone ----------
 cd /usr/src/redmine/repositories/
-git clone --bare git@github.com:ictc/mima-community-bus-pbl2020.git
+git clone --bare git@github.com:your_github_name/repo.git
 
 ----- 手動更新 ---------
-cd /usr/src/redmine/repositories/mima-community-bus-pbl2020.git
+cd /usr/src/redmine/repositories/repo.git
 git fetch origin 'refs/heads/*:refs/heads/*'
 ```
 ### github-webhook
