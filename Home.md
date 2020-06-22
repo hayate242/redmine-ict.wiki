@@ -33,6 +33,16 @@ cat /root/.ssh/id_rsa.pub
 -> githubに公開鍵を登録
 cp /root/.ssh/id_rsa /home/redmine/.ssh/id_rsa
 chown redmine:redmine /home/redmine/.ssh/id_rsa
+vi /home/redmine/config
+-----------------------
+Host github.com
+  User git
+  HostName github.com
+  IdentityFile ~/.ssh/id_rsa
+  PasswordAuthentication no
+-----------------------
+---- check connection ------
+ssh github.com
 
 ------- 以下redmineユーザで作業 -----------
 su - redmine
